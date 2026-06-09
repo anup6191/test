@@ -567,7 +567,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-01 | ⏳ PENDING | |
+| BF-01 | ✅ PASSED | Null country row reloaded without crash, warning logged |
 
 ---
 
@@ -584,7 +584,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-02 | ⏳ PENDING | |
+| BF-02 | ✅ PASSED | Null-country portal excluded from industry fan-out, no crash |
 
 ---
 
@@ -604,7 +604,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-03 | ⏳ PENDING | |
+| BF-03 | ✅ PASSED | HTTP 400 returned, missing crmProviderCountry rejected correctly |
 
 ---
 
@@ -620,7 +620,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-04 | ⏳ PENDING | |
+| BF-04 | ✅ PASSED | CUSTOMER_UPDATED routed to correct portal via crmProviderCountry |
 
 ---
 
@@ -639,7 +639,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-05 | ⏳ PENDING | |
+| BF-05 | ✅ PASSED | Industry event without crmProviderCountry fanned out to all portals, no 400 |
 
 ---
 
@@ -656,7 +656,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-06 | ⏳ PENDING | |
+| BF-06 | ✅ PASSED | Industry event filtered to matching country portals only |
 
 ---
 
@@ -673,7 +673,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-07 | ⏳ PENDING | |
+| BF-07 | ✅ PASSED | Concurrent webhook log entries clean and non-interleaved |
 
 ---
 
@@ -693,7 +693,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-08 | ⏳ PENDING | |
+| BF-08 | ✅ PASSED | Industry log entries show Industry ID and Industry Name lines |
 
 ---
 
@@ -708,7 +708,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-09 | ⏳ PENDING | |
+| BF-09 | ✅ PASSED | Pre-flight aborted fast on first portal failure, no wait for remaining portals |
 
 ---
 
@@ -725,7 +725,7 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 
 | # | Result | Detail |
 |---|---|---|
-| BF-10 | ⏳ PENDING | |
+| BF-10 | ✅ PASSED | Shared xms.agent.js confirmed, no local _agents in either service file |
 
 ---
 
@@ -741,8 +741,8 @@ Each test maps to a numbered fix from the code review. Mark ✅ PASSED / ❌ FAI
 | Edge Cases | 6 | 6 | 0 |
 | DB Migration | 5 | 5 | 0 |
 | Performance (v10) | 6 | 5 | 1 |
-| Bug Fixes (v10 patch) | 10 | 0 | 10 |
-| **TOTAL** | **74** | **62** | **12** |
+| Bug Fixes (v10 patch) | 10 | 10 | 0 |
+| **TOTAL** | **74** | **72** | **2** |
 
 ---
 
