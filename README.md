@@ -2,14 +2,14 @@
 
 Automated HubSpot data sync between InXpress corporate and franchise portals for the UPS Green Light (GL) approval process.
 
-The service runs every 60 seconds and processes each active franchise through three sequential phases: submitting GL requests to InXpress, handling resubmissions, and syncing UPS feedback back to the franchise.
+The service runs every 5 minutes and processes each active franchise through three sequential phases: submitting GL requests to InXpress, handling resubmissions, and syncing UPS feedback back to the franchise.
 
 ---
 
 ## How It Works
 
 ```
-index.js  (cron — every 60s)
+index.js  (cron — every 5 min)
   └── main.js  (iterates over active franchise list)
         └── For each franchise:
               Phase 1 → franchise-to-inxpress.js   (GL Request upsert)
@@ -93,11 +93,98 @@ If resubmit needed:
 
 ---
 
+## Fields Synced (InXpress → Franchise)
+
+Only fields with a non-empty value on the InXpress record are written — blank fields are skipped to avoid overwriting franchise data with nulls.
+
+### UPS Decision / Result Fields
+
+| InXpress Field | Description |
+|---|---|
+| `ups_result` | UPS final decision outcome |
+| `greenlight_process_approval` | GL approval flag |
+| `fast_start_approval` | Fast start approval flag |
+| `ups_green_light_process` | Set to `"Feedback Received from Corporate"` |
+
+### UPS Account & Revenue Fields
+
+| InXpress Field | Description |
+|---|---|
+| `has_ups_acct_num` | Whether a UPS account number exists |
+| `ups_net____50k` | UPS net > $50k flag |
+| `n12_month_wkly_ups_avg_rev` | 12-month weekly UPS average revenue |
+| `n2_month_wkly_ups_avg_rev` | 2-month weekly UPS average revenue |
+| `ups_est_revenue__weekly_` | UPS estimated weekly revenue |
+| `ups_est_volume__weekly_` | UPS estimated weekly volume |
+| `target` | UPS target classification |
+
+### UPS Account Type Flags
+
+| InXpress Field | Description |
+|---|---|
+| `uses_ups_com` | Uses UPS.com |
+| `uses_ups_store` | Uses UPS Store |
+| `uses_ups_associations` | Uses UPS associations |
+| `uses_ups_aso_and_alliance_partners` | Uses UPS ASO & alliance partners |
+
+### Denial Reason Fields
+
+| InXpress Field | Description |
+|---|---|
+| `name___reason_for_denial` | Denial reason — name |
+| `phone_number___reason` | Denial reason — phone number |
+| `street_number___reason_for_ups_denial` | Denial reason — street number |
+| `city___reason_for_denial` | Denial reason — city |
+| `state___reason_for_denial` | Denial reason — state |
+| `zip_code___reason_for_denial` | Denial reason — zip code |
+| `po_box___reason_for_ups_denial` | Denial reason — PO box |
+| `too_long` | Denial reason — too long |
+
+### Existing UPS Account Check Flags
+
+| InXpress Field | Description |
+|---|---|
+| `current_account` | Is a current UPS account |
+| `duplicate_request` | Duplicate request flag |
+| `number_of_existing_ups_accounts_found` | Count of existing UPS accounts |
+| `existing_ups_revenue_exceeds_threshold` | Existing revenue exceeds threshold |
+| `existing_ups_account_with_strategic_sales_person` | Has strategic sales person |
+| `total_existing_customer_spend___opportunity_does_not_meet_criteria` | Spend below criteria |
+| `opportunity_actively_in_pursuit_by_ups_direct` | Actively pursued by UPS direct |
+| `assigned_to_a_senior_ups_sales_person` | Assigned to senior UPS rep |
+| `assigned_to_a_ups_account_executive` | Assigned to UPS account exec |
+| `tobacco__firearms__alcohol__ups_store` | Restricted category flag |
+
+### Location / Reference Fields
+
+| InXpress Field | Description |
+|---|---|
+| `ups___state` | UPS-side state |
+| `ups___city` | UPS-side city |
+| `zip_code` | Zip code |
+| `state` | State |
+| `gl_process_customernum` | GL process customer number |
+| `customernum` | Customer number |
+| `record_id__parent_number_` | Parent record ID |
+| `record_id__reseller_account_number_` | Reseller account number |
+| `list_id` | List ID |
+| `franchise_number` | Franchise number |
+| `contact_title` | Contact title |
+
+### System Fields (always set)
+
+| Field | Value |
+|---|---|
+| `ups_green_light_process` | `"Feedback Received from Corporate"` |
+| `inxpress_custom_rec_id` | ID of the InXpress custom object |
+
+---
+
 ## Project Structure
 
 ```
 gl-process-v2.1/
-├── index.js                        # Cron scheduler (every 60s) — production entry point
+├── index.js                        # Cron scheduler (every 5 min) — production entry point
 ├── main.js                         # Orchestrator — iterates franchise list, runs 3 phases
 ├── logger.js                       # Winston logger (console, timestamped)
 ├── jobs/
@@ -169,7 +256,7 @@ The format is `{REGION}{NUMBER}_{PORTAL_ID}` where `PORTAL_ID` is the HubSpot po
 | Command | Description |
 |---|---|
 | `npm start` | Run `main.js` once (single pass over all franchises) |
-| `npm run prod` | Start the cron scheduler (`index.js`) — runs every 60 seconds |
+| `npm run prod` | Start the cron scheduler (`index.js`) — runs every 5 minutes |
 | `npm run diagnose` | Run the Phase 3 diagnostic tool (see below) |
 | `npm run lint` | Lint the codebase with ESLint |
 | `npm run lint:fix` | Auto-fix lint issues |
